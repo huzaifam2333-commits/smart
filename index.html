@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPark Lahore — Demo</title>
+<style>
+:root{--navy:#10243a;--blue:#2563eb;--mint:#dff7ed;--green:#12805c;--bg:#f4f7fb;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:#152238}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:#6ee7b7}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:transparent;color:#dbeafe;border:1px solid #41536a;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:#fff;color:var(--navy)}
+main{max-width:1160px;margin:28px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#10243a,#1e4770);color:#fff;border-radius:22px;padding:28px;margin-bottom:24px;display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;line-height:1.12}.hero p{color:#d5e4f4;max-width:590px;line-height:1.6;margin:0}.hero-tag{justify-self:end;background:#ffffff14;border:1px solid #ffffff30;padding:16px;border-radius:16px;text-align:center}.hero-tag strong{font-size:28px;display:block}
+.searchbar{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.searchbar input,.searchbar select{padding:13px;border:1px solid #cbd5e1;border-radius:11px;font-size:15px;flex:1;min-width:150px}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf1ff;color:#1d4ed8}.btn.dark{background:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;flex-wrap:wrap}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 14px #10243a08}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.45}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:12px;font-weight:800;border-radius:20px;padding:6px 9px;background:var(--mint);color:var(--green);white-space:nowrap}.pill.full{background:#fee2e2;color:#b91c1c}.price{font-size:24px;font-weight:800;margin:14px 0 4px}.price small{font-size:13px;color:var(--muted);font-weight:500}.card-actions{display:flex;gap:8px;margin-top:15px}.card-actions button{flex:1}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mapbox{min-height:270px;border-radius:16px;background:#e7f0e8;border:1px solid #cddfd0;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:#355c48;padding:20px}.mapbox:before,.mapbox:after{content:"";position:absolute;background:#fff;opacity:.9;transform:rotate(-25deg);width:140%;height:25px}.mapbox:before{top:34%}.mapbox:after{top:66%;transform:rotate(28deg)}.map-pin{z-index:1;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 18px #0002}.map-pin b{display:block;font-size:26px}.map-note{position:absolute;bottom:12px;font-size:11px;z-index:1;color:#526a59}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.metric{background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:12px}.metric strong{display:block;font-size:22px}.metric span{font-size:12px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}.panel h2{margin:0 0 14px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}.field{margin-bottom:12px}.notice{background:#fff7df;border:1px solid #f4d88b;color:#795b13;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin:14px 0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#12263c;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 10px 30px #0003;display:none;z-index:10}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-tag{justify-self:start}.detail-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}header{padding:16px 18px}.hero{padding:22px}.metric-row{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Smart<span>Park</span> <small style="font-size:11px;color:#b9c9dc;font-weight:500">LAHORE</small></div>
+  <nav>
+    <button class="active" data-page="find">Find Parking</button>
+    <button data-page="details">Parking Details</button>
+    <button data-page="operator">Operator Dashboard</button>
+  </nav>
+</header>
+<main>
+<section id="page-find">
+  <div class="hero">
+    <div>
+      <h1>Park smarter.<br>Reach faster.</h1>
+      <p>Find parking information, check the listed rate and see the entrance location before you drive there.</p>
+      <div class="searchbar">
+        <input id="search" placeholder="Search area or parking name (e.g. Liberty)" aria-label="Search parking">
+        <select id="vehicle"><option value="Car">Car</option><option value="Bike">Bike</option></select>
+        <button class="btn" onclick="renderLots()">Search</button>
+      </div>
+    </div>
+    <div class="hero-tag"><strong>3</strong><span>Demo parking locations</span><p style="font-size:12px;color:#c9d8e8;margin:8px 0 0">Sample data only</p></div>
+  </div>
+  <div class="notice"><b>Prototype notice:</b> These are sample parking locations and demo availability, not live Lahore parking data. No real booking or payment is made.</div>
+  <div class="section-head"><h2>Parking near popular areas</h2><span class="muted">Demo listings · updated locally</span></div>
+  <div id="lots" class="grid"></div>
+</section>
+
+<section id="page-details" class="hidden">
+  <div class="section-head"><h2 id="detail-title">Parking details</h2><button class="btn secondary" onclick="showPage('find')">← Back to listings</button></div>
+  <div class="detail-layout">
+    <div class="mapbox"><div class="map-pin"><b>📍</b><span id="detail-mapname">Parking entrance</span></div><div class="map-note">Illustrative map — not turn-by-turn navigation</div></div>
+    <div class="card">
+      <div class="topline"><span id="detail-status" class="pill">Available</span><span class="muted" id="detail-area"></span></div>
+      <p id="detail-desc"></p>
+      <div class="metric-row">
+        <div class="metric"><strong id="detail-free">—</strong><span>Free spaces</span></div>
+        <div class="metric"><strong id="detail-total">—</strong><span>Total spaces</span></div>
+        <div class="metric"><strong id="detail-rate">—</strong><span>Rate / hour</span></div>
+      </div>
+      <p><b>Entrance:</b> <span id="detail-entry"></span></p>
+      <p><b>Availability:</b> <span id="detail-updated">Demo status</span></p>
+      <div class="card-actions"><button class="btn" onclick="reserveDemo()">Reserve (demo)</button><button class="btn secondary" onclick="toast('Navigation is a demo. Add a real map API for live directions.')">Navigate</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-operator" class="hidden">
+  <div class="section-head"><h2>Operator Dashboard</h2><span class="muted">Manage demo parking data</span></div>
+  <div class="notice"><b>Operator demo:</b> Change available spaces below. Updates appear in the Find Parking screen during this session. Refreshing the page resets the sample data.</div>
+  <div class="panel">
+    <h2>Update parking availability</h2>
+    <div class="field"><label for="operator-lot">Parking location</label><select id="operator-lot" onchange="loadOperator()"></select></div>
+    <div class="formrow">
+      <div class="field"><label for="free-spaces">Available spaces</label><input id="free-spaces" type="number" min="0" value="0"></div>
+      <div class="field"><label for="rate">Rate per hour (PKR)</label><input id="rate" type="number" min="0" value="0"></div>
+    </div>
+    <button class="btn" onclick="saveOperator()">Save changes</button>
+  </div>
+  <div class="panel">
+    <h2>Parking overview</h2>
+    <div class="table-wrap"><table><thead><tr><th>Location</th><th>Capacity</th><th>Available</th><th>Rate / hr</th><th>Status</th></tr></thead><tbody id="overview"></tbody></table></div>
+  </div>
+</section>
+</main>
+<footer>SmartPark Lahore · University prototype · Sample data only</footer>
+<div id="toast" class="toast"></div>
+<script>
+const initialLots=[
+ {id:1,name:"Liberty Market Parking",area:"Gulberg",desc:"Demo listing near the Liberty Market commercial area.",total:120,free:24,rate:60,entry:"Sample entrance: main parking access road",updated:"Demo data"},
+ {id:2,name:"MM Alam Road Parking",area:"Gulberg",desc:"Demo listing for a busy shopping and dining area.",total:80,free:8,rate:100,entry:"Sample entrance: side street access",updated:"Demo data"},
+ {id:3,name:"Model Town Link Road Parking",area:"Model Town",desc:"Demo listing for nearby shops and local businesses.",total:65,free:31,rate:40,entry:"Sample entrance: marked parking gate",updated:"Demo data"}
+];
+let lots=JSON.parse(JSON.stringify(initialLots)), selectedId=1;
+const $=id=>document.getElementById(id);
+function showPage(page){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $("page-"+page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="operator"){fillOperator();renderOverview();}
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function status(l){return l.free<=0?"Full":l.free<=Math.max(5,Math.round(l.total*.1))?"Limited":"Available"}
+function renderLots(){
+ const q=$("search").value.toLowerCase().trim(), vehicle=$("vehicle").value;
+ const filtered=lots.filter(l=>(l.name+" "+l.area).toLowerCase().includes(q));
+ $("lots").innerHTML=filtered.map(l=>`<article class="card">
+ <div class="topline"><span class="pill ${status(l)==="Full"?"full":""}">${status(l)}</span><span class="muted">${l.area}</span></div>
+ <h3 style="margin-top:13px">${l.name}</h3><p>${l.desc}</p>
+ <div class="price">Rs. ${l.rate}<small> / hour · ${vehicle}</small></div>
+ <p><b>${l.free}</b> spaces listed available out of ${l.total}</p>
+ <div class="card-actions"><button class="btn" onclick="openDetails(${l.id})">View details</button><button class="btn secondary" onclick="quickReserve(${l.id})" ${l.free===0?"disabled":""}>Reserve</button></div>
+ </article>`).join("")||`<div class="card">No demo parking matched your search. Try another area.</div>`;
+}
+function openDetails(id){
+ selectedId=id;const l=lots.find(x=>x.id===id);
+ $("detail-title").textContent=l.name;$("detail-mapname").textContent=l.name+" entrance";
+ $("detail-status").textContent=status(l);$("detail-status").className="pill "+(status(l)==="Full"?"full":"");
+ $("detail-area").textContent=l.area;$("detail-desc").textContent=l.desc;
+ $("detail-free").textContent=l.free;$("detail-total").textContent=l.total;$("detail-rate").textContent="Rs. "+l.rate;
+ $("detail-entry").textContent=l.entry;$("detail-updated").textContent=l.updated;
+ showPage("details");
+}
+function reserveDemo(){
+ const l=lots.find(x=>x.id===selectedId);
+ if(l.free<=0){toast("This demo parking is full.");return}
+ toast("Demo reservation only — no real space is booked.");
+}
+function quickReserve(id){openDetails(id);reserveDemo()}
+function fillOperator(){
+ $("operator-lot").innerHTML=lots.map(l=>`<option value="${l.id}">${l.name}</option>`).join("");
+ $("operator-lot").value=selectedId;loadOperator();
+}
+function loadOperator(){
+ const l=lots.find(x=>x.id===Number($("operator-lot").value));if(!l)return;
+ $("free-spaces").value=l.free;$("free-spaces").max=l.total;$("rate").value=l.rate;
+}
+function saveOperator(){
+ const l=lots.find(x=>x.id===Number($("operator-lot").value));
+ const free=Number($("free-spaces").value),rate=Number($("rate").value);
+ if(!Number.isInteger(free)||free<0||free>l.total){toast("Available spaces must be between 0 and "+l.total);return}
+ if(!Number.isFinite(rate)||rate<0){toast("Enter a valid rate.");return}
+ l.free=free;l.rate=rate;l.updated="Updated in this demo session";
+ renderLots();renderOverview();loadOperator();toast("Demo parking data updated.");
+}
+function renderOverview(){
+ $("overview").innerHTML=lots.map(l=>`<tr><td>${l.name}</td><td>${l.total}</td><td>${l.free}</td><td>Rs. ${l.rate}</td><td>${status(l)}</td></tr>`).join("");
+}
+let toastTimer;function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",3200)}
+renderLots();
+</script>
+</body>
+</html>
